@@ -10,17 +10,17 @@
 <!-- traffic:start -->
 <p align="center">
   <a href="https://github.com/XinzeLee/PE-GPT/graphs/traffic">
-    <img src="https://img.shields.io/badge/Total_Views-1,840-2563eb?style=flat-square" alt="Total repository views: 1,840" />
+    <img src="https://img.shields.io/badge/Total_Views-1,874-2563eb?style=flat-square" alt="Total repository views: 1,874" />
   </a>
   <a href="https://github.com/XinzeLee/PE-GPT/graphs/traffic">
-    <img src="https://img.shields.io/badge/Total_Clones-742-7c3aed?style=flat-square" alt="Total repository clones: 742" />
+    <img src="https://img.shields.io/badge/Total_Clones-793-7c3aed?style=flat-square" alt="Total repository clones: 793" />
   </a>
   <a href="https://github.com/XinzeLee/PE-GPT/graphs/traffic">
-    <img src="https://img.shields.io/badge/Unique_Clones-562-b45309?style=flat-square" alt="Unique repository clones: 562" />
+    <img src="https://img.shields.io/badge/Unique_Clones-599-b45309?style=flat-square" alt="Unique repository clones: 599" />
   </a>
 </p>
 
-<p align="center"><sub>Github traffic (monitoring started on May, 23, 2026) · cumulative tracked totals · Till 2026-12-07 UTC</sub></p>
+<p align="center"><sub>Github traffic (monitoring started on May, 23, 2026) · cumulative tracked totals · Till 2026-12-15 UTC</sub></p>
 <!-- traffic:end -->
 
 ## Description

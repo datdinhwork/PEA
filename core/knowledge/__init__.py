@@ -4,6 +4,7 @@
 """
 @reference: PE-GPT: a New Paradigm for Power Electronics Design, by Fanfan Lin, Xinze Li, et al.
 @code-author: Xinze Li, Fanfan Lin
+@modified-by: Tiến Đạt (2026), based on the original PE-GPT code
 @github: https://github.com/XinzeLee/PE-GPT
 
 @reference:

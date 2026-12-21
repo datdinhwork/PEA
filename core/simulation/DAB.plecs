@@ -1,6 +1,6 @@
 Plecs {
   Name          "DAB"
-  Version       "4.7"
+  Version       "4.9"
   CircuitModel  "ContStateSpace"
   StartTime     "0"
   TimeSpan      "Tstop"
@@ -14,15 +14,20 @@ Plecs {
   RelTol        "1e-2"
   AbsTol        "-1"
   TurnOnThreshold "0"
+  NonIdealSwitchResistance "1"
   SyncFixedStepTasks "2"
   UseSingleCommonBaseRate "2"
   LossVariableLimitExceededMsg "2"
   NegativeSwitchLossMsg "1"
   DivisionByZeroMsg "2"
+  DatatypeOverflowMsg "2"
+  DatatypeInheritanceConflictMsg "1"
+  ContSampleTimeConflictMsg "1"
   StiffnessDetectionMsg "1"
   MaxConsecutiveZCs "1000"
   AlgebraicLoopWithStateMachineMsg "2"
   AssertionAction "1"
+  FixedPointDatatypeOverride "1"
   InitializationCommands "Tstop = 0.1;\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%"
 "%%%%%%%%%%%%%%%%\n%  Adjust from Python Using xml-rpc Inteface %\n%%%%%%%%%%%"
 "%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n% phi1 = -0.14;  % [-1, 1]\n% ph"
@@ -62,6 +67,7 @@ Plecs {
   CodeGenTargetSettings ""
   ExtendedMatrixPrecision "1"
   MatrixSignificanceCheck "2"
+  RemoveUnusedStateSpaceOutputs "1"
   EnableStateSpaceSplitting "2"
   DisplayStateSpaceSplitting "1"
   DiscretizationMethod "2"
@@ -142,6 +148,16 @@ Plecs {
       Parameter {
         Variable      "T_init"
         Value         "T_init"
+        Show          off
+      }
+      Parameter {
+        Variable      "SwitchModel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "f_grid"
+        Value         "0"
         Show          off
       }
     }
@@ -227,6 +243,16 @@ Plecs {
         Value         "T_init"
         Show          off
       }
+      Parameter {
+        Variable      "SwitchModel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "f_grid"
+        Value         "0"
+        Show          off
+      }
     }
     Component {
       Type          Mosfet
@@ -296,6 +322,16 @@ Plecs {
         Value         "T_init"
         Show          off
       }
+      Parameter {
+        Variable      "SwitchModel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "f_grid"
+        Value         "0"
+        Show          off
+      }
     }
     Component {
       Type          Mosfet
@@ -363,6 +399,16 @@ Plecs {
       Parameter {
         Variable      "T_init"
         Value         "T_init"
+        Show          off
+      }
+      Parameter {
+        Variable      "SwitchModel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "f_grid"
+        Value         "0"
         Show          off
       }
     }
@@ -467,6 +513,16 @@ Plecs {
         Value         "T_init"
         Show          off
       }
+      Parameter {
+        Variable      "SwitchModel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "f_grid"
+        Value         "0"
+        Show          off
+      }
     }
     Component {
       Type          Mosfet
@@ -534,6 +590,16 @@ Plecs {
       Parameter {
         Variable      "T_init"
         Value         "T_init"
+        Show          off
+      }
+      Parameter {
+        Variable      "SwitchModel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "f_grid"
+        Value         "0"
         Show          off
       }
     }
@@ -605,6 +671,16 @@ Plecs {
         Value         "T_init"
         Show          off
       }
+      Parameter {
+        Variable      "SwitchModel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "f_grid"
+        Value         "0"
+        Show          off
+      }
     }
     Component {
       Type          Mosfet
@@ -672,6 +748,16 @@ Plecs {
       Parameter {
         Variable      "T_init"
         Value         "T_init"
+        Show          off
+      }
+      Parameter {
+        Variable      "SwitchModel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "f_grid"
+        Value         "0"
         Show          off
       }
     }
@@ -812,6 +898,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
     }
     Component {
       Type          From
@@ -831,10 +922,15 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          Voltmeter
-      Name          "Vm1"
+      Name          "Vo"
       Show          off
       Position      [1250, 170]
       Direction     up
@@ -1019,6 +1115,11 @@ Plecs {
                 Value         "10"
                 Show          off
               }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
+                Show          off
+              }
             }
             Component {
               Type          Sum
@@ -1043,6 +1144,11 @@ Plecs {
                 Value         "10"
                 Show          off
               }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
+                Show          off
+              }
             }
             Component {
               Type          Product
@@ -1065,6 +1171,11 @@ Plecs {
               Parameter {
                 Variable      "DataType"
                 Value         "10"
+                Show          off
+              }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
                 Show          off
               }
             }
@@ -2336,8 +2447,18 @@ Plecs {
                 Show          off
               }
               Parameter {
-                Variable      "DataType"
+                Variable      "OutputDataType"
                 Value         "10"
+                Show          off
+              }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
+                Show          off
+              }
+              Parameter {
+                Variable      "GainDataType"
+                Value         "11"
                 Show          off
               }
             }
@@ -2384,6 +2505,11 @@ Plecs {
                 Value         "10"
                 Show          off
               }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
+                Show          off
+              }
             }
             Component {
               Type          Sum
@@ -2406,6 +2532,11 @@ Plecs {
               Parameter {
                 Variable      "DataType"
                 Value         "10"
+                Show          off
+              }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
                 Show          off
               }
             }
@@ -2500,6 +2631,11 @@ Plecs {
                 Value         "10"
                 Show          off
               }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
+                Show          off
+              }
             }
             Component {
               Type          Sum
@@ -2522,6 +2658,11 @@ Plecs {
               Parameter {
                 Variable      "DataType"
                 Value         "10"
+                Show          off
+              }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
                 Show          off
               }
             }
@@ -2548,6 +2689,11 @@ Plecs {
                 Value         "10"
                 Show          off
               }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
+                Show          off
+              }
             }
             Component {
               Type          Sum
@@ -2570,6 +2716,11 @@ Plecs {
               Parameter {
                 Variable      "DataType"
                 Value         "10"
+                Show          off
+              }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
                 Show          off
               }
             }
@@ -2798,6 +2949,11 @@ Plecs {
                 Value         "10"
                 Show          off
               }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
+                Show          off
+              }
             }
             Component {
               Type          ConstantRelationalOperator
@@ -2862,6 +3018,11 @@ Plecs {
                 Value         "10"
                 Show          off
               }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
+                Show          off
+              }
             }
             Component {
               Type          LogicalOperator
@@ -2903,6 +3064,11 @@ Plecs {
               Parameter {
                 Variable      "DataType"
                 Value         "10"
+                Show          off
+              }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
                 Show          off
               }
             }
@@ -2967,6 +3133,11 @@ Plecs {
               Parameter {
                 Variable      "DataType"
                 Value         "10"
+                Show          off
+              }
+              Parameter {
+                Variable      "DataTypeOverflowMode"
+                Value         "1"
                 Show          off
               }
             }
@@ -3348,6 +3519,11 @@ Plecs {
             Value         "10"
             Show          off
           }
+          Parameter {
+            Variable      "DataTypeOverflowMode"
+            Value         "1"
+            Show          off
+          }
         }
         Component {
           Type          Output
@@ -3445,6 +3621,11 @@ Plecs {
           Parameter {
             Variable      "Visibility"
             Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "NoMatchingCounterpartAction"
+            Value         "3"
             Show          off
           }
         }
@@ -3664,6 +3845,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
     }
     Component {
       Type          Goto
@@ -3681,6 +3867,11 @@ Plecs {
       Parameter {
         Variable      "Visibility"
         Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
         Show          off
       }
     }
@@ -3702,6 +3893,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
     }
     Component {
       Type          Goto
@@ -3719,6 +3915,11 @@ Plecs {
       Parameter {
         Variable      "Visibility"
         Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
         Show          off
       }
     }
@@ -3740,6 +3941,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
     }
     Component {
       Type          Goto
@@ -3757,6 +3963,11 @@ Plecs {
       Parameter {
         Variable      "Visibility"
         Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
         Show          off
       }
     }
@@ -3778,6 +3989,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
     }
     Component {
       Type          Goto
@@ -3795,6 +4011,11 @@ Plecs {
       Parameter {
         Variable      "Visibility"
         Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
         Show          off
       }
     }
@@ -3830,6 +4051,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          From
@@ -3846,6 +4072,11 @@ Plecs {
       }
       Parameter {
         Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
         Value         "1"
         Show          off
       }
@@ -3868,6 +4099,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          From
@@ -3884,6 +4120,11 @@ Plecs {
       }
       Parameter {
         Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
         Value         "1"
         Show          off
       }
@@ -3906,6 +4147,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          From
@@ -3922,6 +4168,11 @@ Plecs {
       }
       Parameter {
         Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
         Value         "1"
         Show          off
       }
@@ -3944,6 +4195,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          From
@@ -3963,10 +4219,15 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          Voltmeter
-      Name          "Vm3"
+      Name          "Vs"
       Show          off
       Position      [930, 170]
       Direction     up
@@ -3991,6 +4252,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
     }
     Component {
       Type          From
@@ -4007,6 +4273,11 @@ Plecs {
       }
       Parameter {
         Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
         Value         "1"
         Show          off
       }
@@ -4029,10 +4300,15 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          Voltmeter
-      Name          "Vm2"
+      Name          "Vp"
       Show          off
       Position      [710, 170]
       Direction     up
@@ -4057,10 +4333,15 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
     }
     Component {
       Type          Ammeter
-      Name          "Am1"
+      Name          "iL"
       Show          off
       Position      [850, 145]
       Direction     left
@@ -4085,12 +4366,17 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
     }
     Component {
       Type          Transformer
       Name          "Tr2"
       Show          off
-      Position      [885, 185]
+      Position      [885, 180]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -4128,23 +4414,25 @@ Plecs {
       Direction     up
       Flipped       off
       LabelPosition south
-      Location      [0, 26; 1536, 823]
-      State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
-"G0AQQByAGUAYQAAAAAA/////wAAAMwA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
-"///wAAAH4A////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAAB+AP///wAAAAIAAAeAAAABafw"
-"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQCAAAAAAAAARkAAAeAAAABTwAAB4AAAAPFAAAA"
+      Location      [0, 26; 1536, 816]
+      State         "AAAA/wAAAAD9AAAAAgAAAAEAAAC0AAAC6fwCAAAAA/sAAAAQAFoAbwBvA"
+"G0AQQByAGUAYQAAAAAA/////wAAAK4A////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAwAA"
+"AC6QAAAGgA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAABoAP///wAAAAIAAAeAAAABafw"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQC/////QAAAR4AAAYAAAAAyQAABgAAAAL7AAAA"
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
-      SavedViews    "AAAAAgAAAAA="
-      HeaderState   "AAAA/wAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAL/gMAAAAJAAAAA"
-"wAAAJYAAAAIAAAAlgAAAAkAAACWAAAABAAAAJYAAAAFAAAAlgAAAAYAAACWAAAABwAAAJYAAAABAA"
-"AAlgAAAAIAAACWAAAAxgAAAAsBAAABAAAAAAAAAAAAAAAAff////8AAACBAAAAAAAAAAsAAACpAAA"
-"AAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAA"
-"AAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAA"
-"AAdAAAAAQAAAAAAAAPoAAAAAB0="
-      PlotPalettes  "AAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA"
-"AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-"AAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      SavedViews    "AAAAAgAAAAEAAAAKAFMAUABTAC0ANT+5kE05msvaP7mWgxCOPJsAAAAEA"
+"H/4AAAAAAAAf/gAAAAAAAAAf/gAAAAAAAB/+AAAAAAAAAB/+AAAAAAAAH/4AAAAAAAAAH/4AAAAAA"
+"AAf/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":168,\"Labels\":[\""
+"Min\",\"Max\"],\"VisualIdxs\":[5,6]}"
+      PlotPalettes  "AAAAAQAAAAEAAAABAAAAAQAAAAEB/////wAAAAAAAAAAAAEAAAABAQAAA"
+"AEAAAABAAAAAQAAAAEAAAABAAAAAAEAAAABQAAAAAAAAAAAAAABAAAAAQEAAAABAAAAAQAAAAEAAA"
+"ABAv//LuD//8zMAAAAAAABAAAAAQAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAABAAAAAUAAAAAAAAA"
+"AAAAAAQAAAAEBAAAAAQAAAAEAAAABAAAAAQH//wAAAAD//wAAAAAAAQAAAAEBAAAAAQAAAAEAAAAB"
+"AAAAAQAAAAEAAAAAAQAAAAFAAAAAAAAAAAAAAAEAAAABAQAAAAEAAAABAAAAAQAAAAEB/////wAA/"
+"/8AAAAAAAEAAAABAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAAEAAAABQAAAAAAAAAAAAAABAAAAAQ"
+"E="
       Axes          "4"
       TimeRange     "0"
       ScrollingMode "1"
@@ -4328,6 +4616,11 @@ Plecs {
         Value         "1"
         Show          off
       }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          From
@@ -4344,6 +4637,11 @@ Plecs {
       }
       Parameter {
         Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
         Value         "1"
         Show          off
       }
@@ -4414,6 +4712,11 @@ Plecs {
         Value         "10"
         Show          off
       }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          Sum
@@ -4436,6 +4739,11 @@ Plecs {
       Parameter {
         Variable      "DataType"
         Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
         Show          off
       }
     }
@@ -4554,8 +4862,18 @@ Plecs {
         Show          off
       }
       Parameter {
-        Variable      "DataType"
+        Variable      "OutputDataType"
         Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "GainDataType"
+        Value         "11"
         Show          off
       }
     }
@@ -4578,8 +4896,18 @@ Plecs {
         Show          off
       }
       Parameter {
-        Variable      "DataType"
+        Variable      "OutputDataType"
         Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "GainDataType"
+        Value         "11"
         Show          off
       }
     }
@@ -4705,6 +5033,11 @@ Plecs {
         Value         "10"
         Show          off
       }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
     }
     Component {
       Type          Sum
@@ -4727,6 +5060,11 @@ Plecs {
       Parameter {
         Variable      "DataType"
         Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
         Show          off
       }
     }
@@ -4845,8 +5183,18 @@ Plecs {
         Show          off
       }
       Parameter {
-        Variable      "DataType"
+        Variable      "OutputDataType"
         Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "GainDataType"
+        Value         "11"
         Show          off
       }
     }
@@ -4869,8 +5217,18 @@ Plecs {
         Show          off
       }
       Parameter {
-        Variable      "DataType"
+        Variable      "OutputDataType"
         Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "GainDataType"
+        Value         "11"
         Show          off
       }
     }
@@ -4934,11 +5292,11 @@ Plecs {
       Type          Display
       Name          "Load/W"
       Show          on
-      Position      [740, 550]
+      Position      [745, 550]
       Direction     up
       Flipped       off
       LabelPosition south
-      Frame         [-31, -11; 31, 11]
+      Frame         [-36, -11; 36, 11]
       Parameter {
         Variable      "Notation"
         Value         "1"
@@ -5079,7 +5437,7 @@ Plecs {
             DstTerminal   2
           }
           Branch {
-            DstComponent  "Vm2"
+            DstComponent  "Vp"
             DstTerminal   1
           }
         }
@@ -5104,7 +5462,7 @@ Plecs {
             DstTerminal   2
           }
           Branch {
-            DstComponent  "Vm2"
+            DstComponent  "Vp"
             DstTerminal   2
           }
         }
@@ -5151,7 +5509,7 @@ Plecs {
           Branch {
             Points        [1250, 40]
             Branch {
-              DstComponent  "Vm1"
+              DstComponent  "Vo"
               DstTerminal   1
             }
             Branch {
@@ -5196,7 +5554,7 @@ Plecs {
           Branch {
             Points        [1250, 300]
             Branch {
-              DstComponent  "Vm1"
+              DstComponent  "Vo"
               DstTerminal   2
             }
             Branch {
@@ -5234,7 +5592,7 @@ Plecs {
         Branch {
           Points        [930, 145]
           Branch {
-            DstComponent  "Vm3"
+            DstComponent  "Vs"
             DstTerminal   1
           }
           Branch {
@@ -5276,7 +5634,7 @@ Plecs {
             DstTerminal   4
           }
           Branch {
-            DstComponent  "Vm3"
+            DstComponent  "Vs"
             DstTerminal   2
           }
         }
@@ -5296,7 +5654,7 @@ Plecs {
     }
     Connection {
       Type          Signal
-      SrcComponent  "Vm1"
+      SrcComponent  "Vo"
       SrcTerminal   3
       DstComponent  "Goto"
       DstTerminal   1
@@ -5446,14 +5804,14 @@ Plecs {
     }
     Connection {
       Type          Signal
-      SrcComponent  "Vm3"
+      SrcComponent  "Vs"
       SrcTerminal   3
       DstComponent  "Goto10"
       DstTerminal   1
     }
     Connection {
       Type          Signal
-      SrcComponent  "Vm2"
+      SrcComponent  "Vp"
       SrcTerminal   3
       DstComponent  "Goto9"
       DstTerminal   1
@@ -5488,7 +5846,7 @@ Plecs {
     }
     Connection {
       Type          Signal
-      SrcComponent  "Am1"
+      SrcComponent  "iL"
       SrcTerminal   3
       DstComponent  "Goto35"
       DstTerminal   1
@@ -5498,7 +5856,7 @@ Plecs {
       SrcComponent  "Tr2"
       SrcTerminal   1
       Points        [875, 145]
-      DstComponent  "Am1"
+      DstComponent  "iL"
       DstTerminal   2
     }
     Connection {
@@ -5512,7 +5870,7 @@ Plecs {
       Type          Wire
       SrcComponent  "Lr"
       SrcTerminal   2
-      DstComponent  "Am1"
+      DstComponent  "iL"
       DstTerminal   1
     }
     Connection {
@@ -5913,6 +6271,7 @@ Plecs {
     JacobianCalculation "2"
     InitCycles    "0"
     ShowCycles    "1"
+    MaxNumberOfThreads "-1"
   }
 }
-DemoSignature "gUMPN0Lx/i0zSHMXq+47jKpr5maWISxIsTblGrB+8is="
+DemoSignature "7JCZSJwTzVMOXs9T4khJuV4Xrcc5vENEgn0kS8dH4Xw="

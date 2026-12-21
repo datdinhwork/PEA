@@ -1,25 +1,11 @@
-"""
-Created on Thu Mar 21 07:50:04 2024
 
-@author: XinzeLee
-@github: https://github.com/XinzeLee/PANN
-
-@reference:
-    1: Temporal Modeling for Power Converters With Physics-in-Architecture Recurrent Neural Network
-        Authors: Xinze Li, Fanfan Lin (corresponding and co-first author), Huai Wang, Xin Zhang, Hao Ma, Changyun Wen and Frede Blaabjerg
-        Paper DOI: 10.1109/TIE.2024.3352119
-    2: Data-Light Physics-Informed Modeling for the Modulation Optimization of a Dual-Active-Bridge Converter
-        Authors: Xinze Li, Fanfan Lin (corresponding and co-first author), Xin Zhang, Hao Ma and Frede Blaabjerg
-        Paper DOI: 10.1109/TPEL.2024.3378184
-
-"""
-
+# Thư viện Deep Learning
 import torch
-from torch import nn
+from torch import nn   # Neural Network
 
 
 
-
+# Class này ép buộc (clamp) trọng số trong mạng neural nằm trong giới hạn nhất định
 class WeightClamp(object):
     """
     A simple calculator class to perform basic arithmetic operations.
@@ -45,26 +31,59 @@ class WeightClamp(object):
             arg::limits -> a list of limits for the respective modules, 
                             where limits[idx] follows [lower bound, upper bound]
     """
+    
     def __init__(self, attrs, limits):
         """
         Initializes the Calculator with a default last_result of 0.0.
         """
         
-        self.attrs = attrs
-        self.limits = limits
+        self.attrs = attrs    # Danh sách tên tham số cần ép
+        self.limits = limits  # Danh sách [min, max] cho từng tham số
     
+    # Hàm thực thi clamp 
     def __call__(self, module):
         for i, (attr, limit) in enumerate(zip(self.attrs, self.limits)):
+        # zip(self.attrs, self.limits)
+        # Gộp 2 danh sách thành từng cặp (pair)
+        # ['Lr', 'RL'] + [[0.1, 1.0], [0.01, 0.5]]
+        # →  [('Lr', [0.1, 1.0]), ('RL', [0.01, 0.5])]
+
+        # enumerate(...)
+        # Thêm chỉ số vào từng item
+        # → [(0, ('Lr', [0.1, 1.0])), (1, ('RL', [0.01, 0.5]))]
+
+        # for i, (attr, limit) in ...
+        # i = 0, 1, 2, ... (chỉ số)
+        # attr = 'Lr', 'RL', ... (tên tham số)
+        # limit = [0.1, 1.0], [0.01, 0.5], ... (khoảng giới hạn)
+
             w = getattr_(module, attr).data
+            # Lấy giá trị hiện tại của tham số
+            # Ví dụ: getattr_(model, 'Lr') → lấy model.Lr
+         
             w = w.clamp(limit[0], limit[1])
+            # Ép giá trị w vào khoảng [limit[0], limit[1]]
+            # Nếu w < min → w = min
+            # Nếu w > max → w = max
+            # Nếu min ≤ w ≤ max → w giữ nguyên
             getattr_(module, attr).data = w
+            # Gán giá trị đã ép trở lại cho tham số
             
-            
+# Hàm lấy tham số             
 def getattr_(module, attr):
     # recurrence to the final layer of attributes
     attrs = attr.split('.')
+    # Ví dụ: Tách string 'cell.Lr' thành ['cell', 'Lr']
+
     if len(attrs) == 1: return getattr(module, attrs[0])
     else: return getattr_(getattr(module, attrs[0]), ".".join(attrs[1:]))
+    # getattr_(model, 'cell.Lr')
+    # Bước 1: Tách 'cell.Lr' → ['cell', 'Lr']
+    # Bước 2: len=['cell', 'Lr'] = 2 (không phải 1)
+    # Bước 3: Gọi lại getattr_(model.cell, 'Lr')
+    # Bước 4: Tách 'Lr' → ['Lr']
+    # Bước 5: len=['Lr'] = 1 ✓
+    # Bước 6: return getattr(model.cell, 'Lr') = model.cell.Lr
         
     
 class PANN(nn.Module):
@@ -80,16 +99,16 @@ class PANN(nn.Module):
     
     def __init__(self, cell, **kwargs):
         super(PANN, self).__init__(**kwargs)
-        self.cell = cell
+        self.cell = cell  # Lưu cell (bộ xử lý từng bước thời gian)
 
     def forward(self, inputs, x):
         outputs = []
-        _x = x[:, 0]
-        for t in range(inputs.shape[1]):
-            state_next = self.cell.forward(inputs[:, t, :], _x)
-            _x = state_next
-            outputs.append(_x)
-        return torch.stack(outputs, dim=1)
+        _x = x[:, 0]    # Trạng thái ban đầu
+        for t in range(inputs.shape[1]):                            # Duyệt qua từng bước thời gian
+            state_next = self.cell.forward(inputs[:, t, :], _x)     # Tính trạng thái tiếp theo
+            _x = state_next                                         # Cập nhật trạng thái hiện tại 
+            outputs.append(_x)                                      # Lưu trạng thái hiện tại vào danh sách outputs
+        return torch.stack(outputs, dim=1)                          # Gộp danh sách outputs thành tensor và trả về
     
     
 class EulerCell_DAB(nn.Module):

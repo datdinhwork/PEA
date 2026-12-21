@@ -1,6 +1,7 @@
 """
 @reference: PE-GPT: a New Paradigm for Power Electronics Design, by Fanfan Lin, Xinze Li, et al.
 @code-author: Xinze Li, Fanfan Lin
+@modified-by: Tiến Đạt (2026), based on the original PE-GPT code
 @github: https://github.com/XinzeLee/PE-GPT
 
 @reference:
@@ -9,6 +10,7 @@
         Authors: Fanfan Lin, Xinze Li (corresponding), Weihao Lei, Juan J. Rodriguez-Andina, Josep M. Guerrero, Changyun Wen, Xin Zhang, and Hao Ma
         Paper DOI: 10.1109/TIE.2024.3454408
 """
+
 
 # from core.model_zoo.pann_dab_vars import *
 from core.gui.gui import build_gui, init_states, display_history
@@ -26,7 +28,7 @@ if __name__ == "__main__":
     # and enhance the PE expertise of predefined responses 
     FlexRes = True # whether to enable the flexible-response mode
 
-    llm_model = "gpt-4-0125-preview"
+    llm_model = "gpt-4o"
     client = openai_init(openai_model=llm_model)
     build_gui()
         
@@ -47,6 +49,10 @@ if __name__ == "__main__":
     index2 = rag_load("core/knowledge/kb/introduction", llm_model, temperature=temperature, 
                        chunk_size=chunk_size)
     chat_engine2 = index2.as_chat_engine(chat_mode="context",similarity_top_k=top_k)
+    # AGENT 3 for Task1-2
+    index3 = rag_load("core/knowledge/kb/database1", llm_model, temperature=temperature, 
+                       chunk_size=chunk_size, system_prompt=system_prompt)
+    chat_engine3 = index3.as_chat_engine(similarity_top_k=top_k)
     
     
     # Define an LLM agent to judge and keep track of the design stage/task
@@ -55,7 +61,8 @@ if __name__ == "__main__":
     
     # define electrical variables that might be used 
     initial_values = {key:None for key in ['M', 'Uin', 'Uo', 'P', 
-                                           'fs', 'vp', 'vs', 'iL']}
+                                           'fs', 'fs_hz','vp', 'vs', 'iL',
+                                           'Vout_ripple', 'iL_ripple']}
     # initialize st.session_state
     init_states(initial_values)
     
@@ -65,7 +72,7 @@ if __name__ == "__main__":
 
 
     # run the PE-GPT engine to conduct the design workflow
-    agents = [chat_engine0, chat_engine1, chat_engine2, agent_intent]
+    agents = [chat_engine0, chat_engine1, chat_engine2, chat_engine3, agent_intent]
     design_flow(agents, client, FlexRes=FlexRes)
     
     

@@ -1,0 +1,32 @@
+Hi, can you help me design the modulation strategy for my dual active bridge converter?
+
+Can you recommend the easiest phase shift modulation method for a DAB converter? SPS
+
+The operating conditions are Uin=200V, Uo=160V, Prated=1000W.
+
+I want the modulaion is TPS and the operating conditions are Uin=200V, Uo=160V, Prated=1000W.
+
+But I think the current stress is still too big for my application.
+
+OK, let us go ahead with 5DOF in the same operating conditions: Uin=200V, Uo=160V, Prated=1000W.
+
+Now I have some experimental data. Can you help improve the design accuracy?
+
+Depend on what I have sent you, train the model to improve the design accuracy
+
+Can we verify this design of DAB converter in PLECS?
+
+(What is TPS?)
+
+------------------------------------------------------------------------------------------------------------------------
+I want to design the output LC filter for a buck converter. Can you help me?
+
+Yes, I have two requirements. Firstly, the output voltage ripple and inductor current ripple should be limited. Secondly, high power density is expected.
+
+The operating conditions are ΔVout = 0.5%, ΔiL = 20%, Vin = 200V, Vo = 80V, P = 800W, fs = 50kHz.
+
+Can you analyse the harmonic components of the inductor current and the capacitor voltage?
+
+Can we verify this design of Buck converter in PLECS?
+
+(Can you show me some equations or formulas to calculate the value of the inductor and the capacitor of Buck converter?)

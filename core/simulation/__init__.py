@@ -2,6 +2,7 @@
 """
 @reference: PE-GPT: a New Paradigm for Power Electronics Design, by Fanfan Lin, Xinze Li, et al.
 @code-author: Xinze Li, Fanfan Lin
+@modified-by: Tiến Đạt (2026), based on the original PE-GPT code
 @github: https://github.com/XinzeLee/PE-GPT
 
 @reference:
@@ -15,7 +16,7 @@
 from . import load_plecs
 
 # import functions
-from .load_plecs import open_plecs, dab_plecs
+from .load_plecs import open_plecs, dab_plecs, buck_plecs
 
 # import classes
 from .load_plecs import PlecsThread
@@ -31,6 +32,7 @@ __all__ = [
     # importable functions
     open_plecs,
     dab_plecs,
+    buck_plecs,
     
     # importable classes
     PlecsThread,

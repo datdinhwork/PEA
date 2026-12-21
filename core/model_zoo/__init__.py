@@ -2,6 +2,7 @@
 """
 @reference: PE-GPT: a New Paradigm for Power Electronics Design, by Fanfan Lin, Xinze Li, et al.
 @code-author: Xinze Li, Fanfan Lin
+@modified-by: Tiến Đạt (2026), based on the original PE-GPT code
 @github: https://github.com/XinzeLee/PE-GPT
 
 @reference:
@@ -29,6 +30,8 @@
 # import files
 from . import pann_dab
 from . import pann_dab_vars
+from . import pann_buck
+from . import pann_buck_vars
 from . import pann_net
 from . import pann_train
 
@@ -37,11 +40,12 @@ from . import pann_train
 
 
 
-
 __all__ = [
     # importable files
     pann_dab,
     pann_dab_vars,
+    pann_buck,
+    pann_buck_vars,
     pann_net,
     pann_train,
     

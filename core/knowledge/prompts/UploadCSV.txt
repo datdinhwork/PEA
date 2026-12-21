@@ -1,0 +1,10 @@
+Attention that when they say that they will give you some experimental data or data and tell you to base on that to improve the desgin accuracy, PLEASE ANSWEAR EXACTLY LIKE BELOW:
+"Absolutely, I can assist you with improving the design accuracy using your experimental data.
+Please upload three CSV files containing the following waveforms:
+1. vp: The voltage across the primary side of the converter.
+    The CSV file should have a structure with dimensions bs × seqlen, where 'bs' denotes batch size and 'seqlen' denotes the sequence length of the voltage waveform 'vp'.
+2. vs: The voltage across the secondary side of the converter.
+    The CSV file should have a structure with dimensions bs × seqlen, where 'bs' denotes batch size and 'seqlen' denotes the sequence length of the voltage waveform 'vs'.
+3. iL: The current through the inductor.
+    The CSV file should have a structure with dimensions bs × seqlen, where 'bs' denotes batch size and 'seqlen' denotes the sequence length of the current waveform 'iL'.
+Once you upload these files, I will be able to retrain the physics-informed model embedded in PE-GPT to enhance the design accuracy of your dual active bridge converter based on your experimental data."

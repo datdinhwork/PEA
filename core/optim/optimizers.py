@@ -1,6 +1,7 @@
 """
 @reference: PE-GPT: a New Paradigm for Power Electronics Design, by Fanfan Lin, Xinze Li, et al.
 @code-author: Xinze Li, Fanfan Lin, Weihao Lei
+@modified-by: Tiến Đạt (2026), based on the original PE-GPT code
 @github: https://github.com/XinzeLee/PE-GPT
 
 @reference:
@@ -10,12 +11,14 @@
         Paper DOI: 10.1109/TIE.2024.3454408
 """
 
+
 import numpy as np
 import pyswarms as ps
 import streamlit as st
 
 from ..optim import obj_func
-from ..utils.plots import plot_modulation
+from ..optim import obj_func_buck
+from ..utils.plots import plot_modulation, plot_buck
 
 
 
@@ -49,18 +52,21 @@ def optimize_cs(nums, model_pann, PL, Vin, Vref,
     return cost, pos
 
 
+
 def optimize_mod_dab(Vin, Vref, PL, modulation):
     """
         Optimize the modulation parameters for DAB converters with specified 
         operating conditions and recommended modulation strategy
     """
     
+    # Cài đặt cấu hình PSO
     # define hyperparameters for optimizers
     bh_strategy = "periodic"
     vh_strategy = "unmodified"
     num_iter = 50
     st.write(f"Recommended Modulation is: {modulation}")
     
+    # Xác định biên (giới hạn góc phi) tìm kiếm theo từng kiểu Modulation
     # define the searching boundaries
     if modulation == "SPS":
         upper_bound = [0.35]
@@ -106,6 +112,75 @@ def optimize_mod_dab(Vin, Vref, PL, modulation):
     
     return ipp[0], ZVS[0], ZCS[0], PL, pos, plot, modulation
 
+def optimize_cs_buck(nums, model_pann_buck, Vin, Vref, PL, fs,
+                     Vout_ripple, iL_ripple,
+                     upper_bound, lower_bound,
+                     bh_strategy, vh_strategy,
+                     n_particles=20):
+    """
+        Optimize the Lr and Cf through particle swarm optimization algorithm for Buck converter
+    """
+    upper_bounds = np.array(upper_bound)
+    lower_bounds = np.array(lower_bound)
+    PSO_optimizer = ps.single.GlobalBestPSO(n_particles=n_particles, dimensions=len(upper_bounds), 
+                                            bounds=(lower_bounds, upper_bounds),
+                                            options={'c1': 2.05, 'c2': 2.05, 'w':0.9},
+                                            bh_strategy=bh_strategy,
+                                            velocity_clamp=None,
+                                            vh_strategy=vh_strategy,
+                                            oh_strategy={"w": "lin_variation"})
+    cost, pos = PSO_optimizer.optimize(obj_func_buck.obj_func_buck, nums,
+                                        model_pann_buck=model_pann_buck,
+                                        Vin=Vin, Vref=Vref,
+                                        PL=PL, fs=fs,
+                                        Vout_ripple=Vout_ripple,
+                                        iL_ripple=iL_ripple)
+    return cost, pos
+
+def optimize_mod_buck(Vin, Vref, PL, fs, Vout_ripple, iL_ripple, mode="fast"):
+    """
+        Optimize the Lf and Cf for Buck converters with specified 
+        operating conditions and ripple constraints
+    """
+    bh_strategy = "periodic"
+    vh_strategy = "unmodified"
+    if mode == "accurate":
+        num_iter = 120
+        n_particles = 30
+    else:
+        # Fast mode for interactive chat usage
+        num_iter = 15
+        n_particles = 100
+
+    # Searching boundaries for Lf (H) and Cf (F)
+    upper_bound = [1000e-6, 100e-6]    # Lf max, Cf max
+    lower_bound = [10e-6, 1e-6]      # Lf min, Cf min
+
+
+    # conduct the optimization algorithm
+    obj, optimal_x = optimize_cs_buck(num_iter, model_pann_buck, Vin, Vref, PL, fs,
+                                      Vout_ripple, iL_ripple,
+                                      upper_bound, lower_bound,
+                                      bh_strategy, vh_strategy,
+                                      n_particles=n_particles)
+
+    # evaluate all performance metrics
+    ipp, P_pred, Vout_ripple_pred, iL_ripple_pred, \
+    pred, penalty = obj_func_buck.obj_func_buck(optimal_x[None], model_pann_buck,
+                                                Vin, Vref, PL, fs,
+                                                Vout_ripple, iL_ripple,
+                                                return_all=True)
+    plot = plot_buck(pred, Vin, Vref, PL, fs)
+
+    pos = list(map(lambda x: round(x, 6), optimal_x))
+    st.write(f"Optimal Lr: {pos[0]*1e6:.1f} µH, Cf: {pos[1]*1e6:.1f} µF")
+    
+    return ipp[0], P_pred[0], Vout_ripple_pred[0], iL_ripple_pred[0], PL, pos, plot
+
+
+
+
 from ..model_zoo.pann_dab import model_pann
 # from ..model_zoo.pann_dab import model_pann_onnx
 from ..model_zoo.pann_dab_vars import n
+from ..model_zoo.pann_buck import model_pann_buck

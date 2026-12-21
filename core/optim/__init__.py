@@ -2,6 +2,7 @@
 """
 @reference: PE-GPT: a New Paradigm for Power Electronics Design, by Fanfan Lin, Xinze Li, et al.
 @code-author: Xinze Li, Fanfan Lin
+@modified-by: Tiến Đạt (2026), based on the original PE-GPT code
 @github: https://github.com/XinzeLee/PE-GPT
 
 @reference:
@@ -15,10 +16,13 @@
 from . import obj_func
 from . import optimizers
 from . import star_metric
+from .import obj_func_buck
+from .import star_metric_buck
 
 # import functions
-from .optimizers import optimize_cs, optimize_mod_dab
+from .optimizers import optimize_cs, optimize_mod_dab, optimize_cs_buck, optimize_mod_buck
 from .star_metric import locate, eval_cs, eval_zvzcs
+from .star_metric_buck import eval_iL_ripple, eval_vout_ripple
 
 
 
@@ -29,6 +33,8 @@ __all__ = [
     obj_func,
     optimizers,
     star_metric,
+    obj_func_buck,
+    star_metric_buck,
     
     
     # importable functions
@@ -39,6 +45,8 @@ __all__ = [
     eval_cs,
     eval_zvzcs,
     
+    eval_vout_ripple,
+    eval_iL_ripple,
     
     # importable variables
     # please directly import from the files #

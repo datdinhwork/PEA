@@ -1,3 +1,27 @@
+# PEA: Power Electronics Assistant (modified from PE-GPT)
+
+> **About this repository.** This is a modified version of
+> [PE-GPT](https://github.com/XinzeLee/PE-GPT) by Fanfan Lin, Xinze Li, et al., released under the
+> GNU AGPLv3 with additional terms (see [LICENSE](./LICENSE)). All credit for the original method and code
+> goes to the original authors. If you use this work, please cite the original paper:
+>
+> F. Lin, X. Li, W. Lei, J. J. Rodriguez-Andina, J. M. Guerrero, C. Wen, X. Zhang, and H. Ma,
+> "PE-GPT: a New Paradigm for Power Electronics Design," *IEEE Transactions on Industrial Electronics*,
+> 2024. DOI: [10.1109/TIE.2024.3454408](https://doi.org/10.1109/TIE.2024.3454408)
+>
+> **Changes by Tiến Đạt (2026):**
+> - Added Buck converter support: PANN model (`core/model_zoo/pann_buck*.py`), optimization
+>   (`core/optim/obj_func_buck.py`, `core/optim/star_metric_buck.py`), design equations
+>   (`core/utils/math_equations.py`) and a PLECS model (`core/simulation/Buck.plecs`)
+> - Added output-voltage and inductor-current ripple evaluation
+> - Added a third RAG agent (`core/knowledge/kb/database1`) and CSV upload prompt
+> - Modified the knowledge base, prompts, design stages and GUI (renamed to PEA)
+> - OpenAI API key is now read from the `OPENAI_API_KEY` environment variable
+>
+> The original README follows below.
+
+---
+
 # PE-GPT: a New Paradigm for Power Electronics Design
 
 [![DOI](https://img.shields.io/badge/DOI-10.1109/TIE.2024.3454408-cyan)](https://doi.org/10.1109/TIE.2024.3454408)
@@ -6,31 +30,12 @@
 [![GitHub](https://img.shields.io/badge/Github-XinzeLee-black?logo=github)](https://github.com/XinzeLee)
 [![IEEE](https://img.shields.io/badge/IEEE-Xplore-orange)](https://ieeexplore.ieee.org/document/10701612)
 [![ResearchGate](https://img.shields.io/badge/ResearchGate-OpenAccess-blue)](https://www.researchgate.net/publication/384548400_PE-GPT_A_New_Paradigm_for_Power_Electronics_Design)
-
-<!-- traffic:start -->
-<p align="center">
-  <a href="https://github.com/XinzeLee/PE-GPT/graphs/traffic">
-    <img src="https://img.shields.io/badge/Total_Views-1,874-2563eb?style=flat-square" alt="Total repository views: 1,874" />
-  </a>
-  <a href="https://github.com/XinzeLee/PE-GPT/graphs/traffic">
-    <img src="https://img.shields.io/badge/Total_Clones-793-7c3aed?style=flat-square" alt="Total repository clones: 793" />
-  </a>
-  <a href="https://github.com/XinzeLee/PE-GPT/graphs/traffic">
-    <img src="https://img.shields.io/badge/Unique_Clones-599-b45309?style=flat-square" alt="Unique repository clones: 599" />
-  </a>
-</p>
-
-<p align="center"><sub>Github traffic (monitoring started on May, 23, 2026) · cumulative tracked totals · Till 2026-12-15 UTC</sub></p>
-<!-- traffic:end -->
-
 ## Description
 
-We proposed PE-GPT in early 2024, **the first generative AI agent specifically designed for power electronics**, advancing AI-aided workflows toward an AI-native autonomous paradigm. Through collective efforts across the power electronics community, PE-GPT has been developed and validated across a broad range of design problems, including flyback, DAB, buck, and boost converter design; magnetics design including inductors and PCB transformers; and power semiconductor characterization and design.
+We lately propose PE-GPT (2024 Sep), **the first multimodal large language model (LLM) specifically designed for power electronics (PE) design**. What impedes the adoption of LLMs in the industry of power electronics mainly includes their limited technical expertise and incapability to process PE-specific data. To address these challenges, PE-GPT is enhanced by retrieval augmented generation (RAG) with customized PE knowledge base, which empowers PE-GPT with PE-specific knowledge and reasoning, while model zoo and simulation repository equip it with the capability of processing PE-specific multi-modal data. Moreover, we propose a hybrid framework that integrates an LLM agent, metaheuristic algorithms, a Model Zoo, and a Simulation Repository. 
 <br><br>
 
-<span style="font-size:20px;"><b>Keeping "AI-for-Good" as our mission, PE-GPT strives to revolutionize the paradigm for diverse power electronics tasks.</b></b></span>
-
-For more information and collaborations, please visit the [official website of PE-GPT](https://fannie1803.github.io/pegpt.ai).
+<span style="font-size:20px;"><b>Keeping "AI-for-Good" as our mission, PE-GPT strives to revolutionize the paradigm for diverse power electronics design tasks.</b></b></span>
 
 
 ## The Proposed Hybrid Framework of PE-GPT
@@ -96,6 +101,7 @@ streamlit run main.py
 @reference: Fanfan Lin, Xinze Li, Weihao Lei, Juan J. Rodriguez-Andina, Josep M. Guerrero, Changyun Wen, Xin Zhang, and Hao Ma, "PE-GPT: a New Paradigm for Power Electronics Design", IEEE Transactions on Industrial Electronics.
 <br>
 @code-author: Xinze Li (email: xinzeli831@gmail.com), Fanfan Lin (email: fanfanlin31@gmail.com)
+<br>
 
 <br><br>
 ## Notes

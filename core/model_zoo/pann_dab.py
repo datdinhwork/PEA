@@ -1,6 +1,7 @@
 """
 @reference: Temporal Modeling for Power Converters With Physics-in-Architecture Recurrent Neural Network, by Xinze Li, Fanfan Lin, et al.
 @code-author: Xinze Li, Fanfan Lin
+@modified-by: Tiến Đạt (2026), based on the original PE-GPT code
 @github: https://github.com/XinzeLee/PE-GPT
          https://github.com/XinzeLee/PANN
 
@@ -11,8 +12,10 @@
         Paper DOI: 10.1109/TIE.2024.3454408
 """
 
+
 import torch
 import io
+import os
 import numpy as np
 import streamlit as st
 import matplotlib.pyplot as plt
@@ -26,15 +29,37 @@ from .pann_net import PANN, EulerCell_DAB, WeightClamp
 
 
 def train_data():
-    # check if all required files have been uploaded
-    if all(value is not None for value in (st.session_state.vp, 
-                                           st.session_state.vs, 
-                                           st.session_state.iL)):
-        inputs = np.concatenate((st.session_state.vp.T[1:, :, None], 
-                                 st.session_state.vs.T[1:, :, None]), axis=-1)
-        states = st.session_state.iL.T[1:, :, None]
-    return inputs, states
+    # Nếu chưa có trong session thì đọc từ file
+    if "vp" not in st.session_state:
+        st.session_state.vp = np.loadtxt(
+            "core/knowledge/train_data/vp.csv",
+            skiprows=1,
+            delimiter=","
+        )
 
+    if "vs" not in st.session_state:
+        st.session_state.vs = np.loadtxt(
+            "core/knowledge/train_data/vs.csv",
+            skiprows=1,
+            delimiter=","
+        )
+
+    if "iL" not in st.session_state:
+        st.session_state.iL = np.loadtxt(
+            "core/knowledge/train_data/iL.csv",
+            skiprows=1,
+            delimiter=","
+        )
+
+    inputs = np.concatenate(
+        (st.session_state.vp.T[1:, :, None],
+         st.session_state.vs.T[1:, :, None]),
+        axis=-1
+    )
+
+    states = st.session_state.iL.T[1:, :, None]
+
+    return inputs, states
 
 def train_dab():
     # training of the PANN model for DAB

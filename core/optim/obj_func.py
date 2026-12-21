@@ -1,6 +1,7 @@
 """
 @reference: PE-GPT: a New Paradigm for Power Electronics Design, by Fanfan Lin, Xinze Li, et al.
 @code-author: Xinze Li, Fanfan Lin
+@modified-by: Tiến Đạt (2026), based on the original PE-GPT code
 @github: https://github.com/XinzeLee/PE-GPT
 
 @reference:
@@ -9,6 +10,7 @@
         Authors: Fanfan Lin, Xinze Li (corresponding), Weihao Lei, Juan J. Rodriguez-Andina, Josep M. Guerrero, Changyun Wen, Xin Zhang, and Hao Ma
         Paper DOI: 10.1109/TIE.2024.3454408
 """
+
 
 import copy
 import torch
@@ -81,6 +83,7 @@ def obj_func(x, model_pann, PL, Vin, Vref,
     if return_all:
         return ipp_origin, P_pred, pred, inputs, ZVS, ZCS, penalty
     return ipp-(ZVS+ZCS)*5+penalty
+
 
 
 

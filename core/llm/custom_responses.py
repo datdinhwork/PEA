@@ -2,6 +2,7 @@
 """
 @reference: PE-GPT: a New Paradigm for Power Electronics Design, by Fanfan Lin, Xinze Li, et al.
 @code-author: Xinze Li, Fanfan Lin
+@modified-by: Tiến Đạt (2026), based on the original PE-GPT code
 @github: https://github.com/XinzeLee/PE-GPT
 
 @reference:
@@ -12,11 +13,15 @@
 """
 
 
-
-
+# Định dạng câu trả lời sẵn cho chiến lược điều chế
 # Predefined responses for the modulation strategy and its diverse performances
 def response(performances, modulation):
     ipp, nZVS, nZCS, P_required, pos = performances
+    # ipp: peak-to-peak current
+    # nZVS: số công tắc soft-start
+    # nZCS: số công tắc soft-stop
+    # P_required: công suất yêu cầu
+    # pos: các hệ số điều chế tối ưu 
     response = "No valid modulation strategy found."
     
     answer_format = """Under the {} modulation strategy, {}, 
@@ -47,12 +52,16 @@ def response(performances, modulation):
     
     return response
 
-
+# Ex:
+# Under the TPS modulation strategy, the D0 is 0.500, the optimal D1 is 0.400, the optimal D2 is 0.300, 
+# the number of switches that achieve zero-voltage turn-on is 4, 
+# the number of switches that achieve zero-current turn-off is 2. 
+# And the current stress performance is shown with the following figure. 
+# At the power level (PL = 5000 W), the peak-to-peak current is 45.32 A.
 
 
 #######################################################
 # Codes below are used for buck converters #
 #######################################################
-
 
 

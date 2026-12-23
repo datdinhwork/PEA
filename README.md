@@ -10,6 +10,9 @@
 > 2024. DOI: [10.1109/TIE.2024.3454408](https://doi.org/10.1109/TIE.2024.3454408)
 >
 > **Changes by Tiến Đạt (2026):**
+> > **What this shows:** an LLM agent (OpenAI GPT-4o, LlamaIndex) that routes each user request to the right
+> **function tool** (tool calling), answers domain questions with **RAG** over a vector index of power-electronics
+> documents, and calls optimization (PSO) and simulation (PLECS) tools to design converters.
 > - Added Buck converter support: PANN model (`core/model_zoo/pann_buck*.py`), optimization
 >   (`core/optim/obj_func_buck.py`, `core/optim/star_metric_buck.py`), design equations
 >   (`core/utils/math_equations.py`) and a PLECS model (`core/simulation/Buck.plecs`)
